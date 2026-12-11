@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rag-assistant</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; }
+  input[type=text] { width: 100%; padding: .5rem; box-sizing: border-box; font: inherit; }
+  button, select { font: inherit; padding: .3rem .8rem; }
+  #answer { white-space: pre-wrap; }
+  .source { border-left: 3px solid #888; padding-left: .75rem; margin: .75rem 0; }
+  .muted { color: #666; font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>rag-assistant</h1>
+
+<h2>Documents</h2>
+<form id="upload">
+  <input type="file" id="files" accept=".pdf,.md,.markdown" multiple required>
+  <button>Upload</button>
+</form>
+<p id="status" class="muted" role="status"></p>
+<ul id="documents"></ul>
+
+<h2>Ask</h2>
+<form id="ask">
+  <input type="text" id="question" placeholder="Ask about your documents" maxlength="2000" required>
+  <p>
+    <select id="mode" aria-label="Search mode">
+      <option value="hybrid">hybrid</option>
+      <option value="vector">vector only</option>
+      <option value="keyword">keyword only</option>
+    </select>
+    <button>Ask</button>
+  </p>
+</form>
+<p id="answer" aria-live="polite"></p>
+<div id="sources"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+// Document text is untrusted: it is only ever inserted with textContent.
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+async function api(path, options) {
+  const response = await fetch(path, options);
+  if (response.status === 204) return null;
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const detail = typeof body.detail === "string" ? body.detail : response.statusText;
+    throw new Error(detail);
+  }
+  return body;
+}
+
+async function refresh() {
+  const documents = await api("/documents");
+  $("documents").replaceChildren(...documents.map((doc) => {
+    const item = element("li", `${doc.filename} (${doc.chunks} chunks) `);
+    const remove = element("button", "delete");
+    remove.onclick = async () => {
+      await api(`/documents/${doc.id}`, { method: "DELETE" });
+      await refresh();
+    };
+    item.append(remove);
+    return item;
+  }));
+}
+
+$("upload").onsubmit = async (event) => {
+  event.preventDefault();
+  const messages = [];
+  for (const file of $("files").files) {
+    $("status").textContent = `Indexing ${file.name}...`;
+    const form = new FormData();
+    form.append("file", file);
+    try {
+      const result = await api("/documents", { method: "POST", body: form });
+      messages.push(`${result.filename}: ${result.skipped ? "unchanged" : "indexed"}`);
+    } catch (error) {
+      messages.push(`${file.name}: ${error.message}`);
+    }
+  }
+  $("status").textContent = messages.join("; ");
+  await refresh();
+};
+
+$("ask").onsubmit = async (event) => {
+  event.preventDefault();
+  $("answer").textContent = "Thinking...";
+  $("sources").replaceChildren();
+  try {
+    const result = await api("/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: $("question").value, mode: $("mode").value }),
+    });
+    $("answer").textContent = result.text;
+    $("sources").replaceChildren(...result.citations.map((c) => {
+      const where = c.page ? `page ${c.page}` : c.heading || "";
+      const box = element("div", "", "source");
+      box.append(element("strong", `[${c.number}] ${c.filename} ${where}`),
+                 element("div", c.snippet, "muted"));
+      return box;
+    }));
+  } catch (error) {
+    $("answer").textContent = error.message;
+  }
+};
+
+refresh().catch((error) => { $("status").textContent = error.message; });
+</script>
+</body>
+</html>
