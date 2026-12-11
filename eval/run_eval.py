@@ -10,6 +10,7 @@ text. The corpus is indexed in its own Postgres schema, so your documents are un
 import argparse
 import json
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 from rag_assistant.config import Settings
@@ -19,6 +20,14 @@ ROOT = Path(__file__).resolve().parent.parent
 CORPUS = ROOT / "data" / "sample"
 QUESTIONS = ROOT / "eval" / "questions.jsonl"
 KS = (1, 3, 5)
+
+
+class CachedQueries:
+    """Embed each question once: the report searches it many times (and APIs have quotas)."""
+
+    def __init__(self, embeddings):
+        self.embed_documents = embeddings.embed_documents
+        self.embed_query = lru_cache(maxsize=None)(embeddings.embed_query)
 
 
 def normalise(text: str) -> str:
@@ -152,6 +161,7 @@ def main() -> None:
 
     settings = Settings(db_schema="rag_eval")
     assistant = Assistant(settings)
+    assistant.embeddings = CachedQueries(assistant.embeddings)
     assistant.store.reset()
     chunks = sum(
         assistant.ingest(path.name, path.read_bytes()).chunks for path in sorted(CORPUS.iterdir())

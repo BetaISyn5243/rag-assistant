@@ -60,13 +60,12 @@ Docker Desktop with WSL2. On plain Linux, Ollama must also listen on the Docker 
 ### Other providers
 
 Set these in `.env`. `openai` works with any OpenAI-compatible endpoint through
-`OPENAI_BASE_URL`. This path is implemented but **has not been run against a live API**.
+`OPENAI_BASE_URL`. It has been run against Google Gemini's endpoint (see the example in
+`.env.example`), not against OpenAI itself.
 
-```bash
-LLM_PROVIDER=openai
-LLM_MODEL=<model name>
-OPENAI_API_KEY=<key>
-```
+Gemini free tier limits seen on 2026-12-11: 100 embedding requests per minute, so indexing
+the sample files pauses and retries; and 20 requests per day for `gemini-3.8-flash`.
+Check your own quota. Sent text leaves your machine, so use only data you may share.
 
 Changing the embedding model needs `rag reset` and a new ingest.
 
@@ -131,6 +130,10 @@ Hybrid is still the default for `ask`, because it is what this project demonstra
 Limits: one small synthetic corpus; questions and documents were written by an AI model;
 nothing is held out; the refusal check was fixed after seeing one question of this set slip
 through. Differences of one or two questions mean nothing.
+
+With `gemini-embedding-2` (1536 dimensions), retrieval only
+([eval/results-gemini.md](eval/results-gemini.md)): vector hit@1 0.854 / hit@5 0.976,
+hybrid 0.732 / 0.878. Same conclusion. LLM answers were not evaluated with Gemini.
 
 ## Design decisions and trade-offs
 

@@ -59,6 +59,10 @@ def get_embeddings(settings: Settings) -> Embeddings:
         api_key=settings.openai_api_key,
         # OpenAI-compatible servers expect strings, not OpenAI token ids.
         check_embedding_ctx_length=False,
+        dimensions=settings.embedding_dimensions,
+        # Gemini accepts at most 100 inputs per request.
+        chunk_size=100,
+        max_retries=settings.max_retries,
     )
 
 
@@ -78,4 +82,5 @@ def get_chat_model(settings: Settings) -> BaseChatModel:
         base_url=settings.openai_base_url,
         api_key=settings.openai_api_key,
         temperature=0,
+        max_retries=settings.max_retries,
     )
