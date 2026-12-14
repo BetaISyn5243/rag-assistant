@@ -5,5 +5,5 @@ __pycache__/
 build/
 .pytest_cache/
 .ruff_cache/
-.backup/
 eval/answers-*.jsonl
+.backup/

@@ -54,3 +54,8 @@ def test_document_text_cannot_close_or_forge_source_blocks():
     block = format_sources([hostile]).lower()
     assert block.count("<source") == 1 and block.count("</source") == 1
     assert 'from="a&quot;.md"' in block
+
+
+def test_citation_ranges_include_the_middle_sources():
+    hits = [*HITS, Hit(3, "policy.md", None, None, "Leave is 25 days.", 0.7)]
+    assert [c.number for c in parse_reply("All of them [1-3].", hits).citations] == [1, 2, 3]

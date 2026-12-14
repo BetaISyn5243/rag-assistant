@@ -59,6 +59,6 @@ Counts whether an answer was given and which file it cited, not text correctness
 
 Counts whether an answer was given and which file it cited, not text correctness.
 
-- answerable questions that got an answer: 38/41
-- of all answerable questions, answer cites the expected file: 38/41
+- answerable questions that got an answer: 37/41
+- of all answerable questions, answer cites the expected file: 37/41
 - unanswerable questions correctly refused: 10/10

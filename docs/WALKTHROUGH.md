@@ -51,4 +51,3 @@ Fake embeddings hash words into 256 buckets; the fake chat model quotes source 1
 make the pipeline deterministic and offline, but they are **not semantic**, so tests prove
 wiring and rules, never answer quality. Quality is measured by the evaluation with real
 models. Database behaviour is tested against real Postgres in a separate `rag_test` schema.
-

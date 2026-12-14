@@ -1,6 +1,7 @@
 """Ask the LLM to answer from retrieved chunks only, and check its citations."""
 
 import re
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from html import escape
 
@@ -71,6 +72,17 @@ def format_sources(hits: list[Hit]) -> str:
     return "\n".join(blocks)
 
 
+def _cited_numbers(text: str) -> Iterator[int]:
+    """Every source number in the citations, with ranges such as [1-3] expanded."""
+    for group in _CITATION.findall(text):
+        for part in group.split(","):
+            numbers = [int(n) for n in re.findall(r"\d+", part)]
+            if len(numbers) == 2 and 0 < numbers[1] - numbers[0] < 50:
+                yield from range(numbers[0], numbers[1] + 1)
+            else:
+                yield from numbers
+
+
 def parse_reply(reply: str, hits: list[Hit]) -> Answer:
     """Fail closed: an answer that cites no real source is treated as not found.
 
@@ -80,12 +92,7 @@ def parse_reply(reply: str, hits: list[Hit]) -> Answer:
     if _DECLINED.search(text):
         return not_found("model_declined")
 
-    cited = {
-        number
-        for group in _CITATION.findall(text)
-        for number in map(int, re.findall(r"\d+", group))
-        if 1 <= number <= len(hits)
-    }
+    cited = {n for n in _cited_numbers(text) if 1 <= n <= len(hits)}
     if not cited:
         return not_found("uncited")
     citations = [

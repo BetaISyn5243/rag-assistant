@@ -8,6 +8,7 @@ from pathlib import Path
 from .config import Settings
 from .documents import SUPPORTED, DocumentError
 from .service import Assistant
+from .store import EmbeddingMismatch
 
 
 def _files(paths: list[str]) -> list[Path]:
@@ -41,6 +42,32 @@ def main(argv: list[str] | None = None) -> int:
         uvicorn.run("rag_assistant.api:create_app", factory=True, host=args.host, port=args.port)
         return 0
 
+    try:
+        return _run(args)
+    except _backend_errors() as exc:
+        # Database down, Ollama not running, model not pulled, wrong embedding model.
+        lines = str(exc).strip().splitlines() or [type(exc).__name__]
+        print(f"error: {lines[0]}", file=sys.stderr)
+        return 1
+
+
+def _backend_errors() -> tuple[type[Exception], ...]:
+    import httpx
+    import ollama
+    import openai
+    import psycopg
+
+    return (
+        psycopg.OperationalError,
+        httpx.HTTPError,
+        ConnectionError,
+        ollama.ResponseError,
+        openai.OpenAIError,
+        EmbeddingMismatch,
+    )
+
+
+def _run(args: argparse.Namespace) -> int:
     assistant = Assistant(Settings())
     if args.command == "reset":
         assistant.store.reset()
