@@ -189,3 +189,14 @@ before you use the results:
 Python dependencies are installed from PyPI under their own licenses. Most are permissive;
 `psycopg` is LGPL-3.0, `certifi` is MPL-2.0, and `fpdf2` (development only, used to generate
 the sample PDF) is LGPL-3.0.
+
+## Dependencies
+
+`pyproject.toml` holds the allowed ranges; `requirements.lock` (runtime) and
+`requirements-dev.lock` (runtime and dev tools) pin what Docker and CI install. After changing
+dependencies, regenerate both with [uv](https://docs.astral.sh/uv/):
+
+```bash
+uv pip compile pyproject.toml --universal --python-version 3.12 -o requirements.lock
+uv pip compile pyproject.toml --universal --python-version 3.12 --extra dev -c requirements.lock -o requirements-dev.lock
+```

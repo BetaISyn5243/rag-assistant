@@ -1,0 +1,290 @@
+annotated-doc==0.0.7
+    # via
+    #   -c requirements.lock
+    #   fastapi
+annotated-types==0.8.0
+    # via
+    #   -c requirements.lock
+    #   pydantic
+anyio==4.16.0
+    # via
+    #   -c requirements.lock
+    #   fastapi
+    #   httpx
+    #   httpx2
+    #   langsmith
+    #   openai
+    #   starlette
+certifi==2026.11.20
+    # via
+    #   -c requirements.lock
+    #   httpcore
+    #   httpx
+    #   langchain-core
+    #   langchain-openai
+    #   requests
+charset-normalizer==3.5.3
+    # via
+    #   -c requirements.lock
+    #   requests
+click==8.5.1
+    # via
+    #   -c requirements.lock
+    #   uvicorn
+colorama==0.4.6 ; sys_platform == 'win32'
+    # via pytest
+distro==1.9.0
+    # via
+    #   -c requirements.lock
+    #   langsmith
+fastapi==0.168.4
+    # via
+    #   -c requirements.lock
+    #   rag-assistant (pyproject.toml)
+fonttools==4.69.1
+    # via fpdf2
+fpdf2==2.9.0
+    # via rag-assistant (pyproject.toml)
+h11==0.16.0
+    # via
+    #   -c requirements.lock
+    #   httpcore
+    #   httpcore2
+    #   uvicorn
+httpcore==1.0.9
+    # via
+    #   -c requirements.lock
+    #   httpx
+httpcore2==2.18.2 ; sys_platform != 'emscripten'
+    # via
+    #   -c requirements.lock
+    #   httpx2
+httpx==0.29.0
+    # via
+    #   -c requirements.lock
+    #   rag-assistant (pyproject.toml)
+    #   langchain-core
+    #   ollama
+httpx2==2.18.2
+    # via
+    #   -c requirements.lock
+    #   langsmith
+    #   openai
+httpx2-jsfetch==1.0 ; sys_platform == 'emscripten'
+    # via
+    #   -c requirements.lock
+    #   httpx2
+idna==3.22
+    # via
+    #   -c requirements.lock
+    #   anyio
+    #   httpx
+    #   httpx2
+    #   requests
+iniconfig==2.3.1
+    # via pytest
+jiter==0.21.0
+    # via
+    #   -c requirements.lock
+    #   openai
+jsonpatch==1.49
+    # via
+    #   -c requirements.lock
+    #   langchain-core
+jsonpointer==3.13
+    # via
+    #   -c requirements.lock
+    #   jsonpatch
+    #   langchain-core
+langchain-core==1.9.6
+    # via
+    #   -c requirements.lock
+    #   rag-assistant (pyproject.toml)
+    #   langchain-ollama
+    #   langchain-openai
+    #   langchain-text-splitters
+langchain-ollama==1.2.0
+    # via
+    #   -c requirements.lock
+    #   rag-assistant (pyproject.toml)
+langchain-openai==1.8.11
+    # via
+    #   -c requirements.lock
+    #   rag-assistant (pyproject.toml)
+langchain-protocol==0.0.22
+    # via
+    #   -c requirements.lock
+    #   langchain-core
+langchain-text-splitters==1.2.0
+    # via
+    #   -c requirements.lock
+    #   rag-assistant (pyproject.toml)
+langsmith==0.18.3
+    # via
+    #   -c requirements.lock
+    #   langchain-core
+meteorjson==3.13.0 ; platform_python_implementation != 'PyPy'
+    # via
+    #   -c requirements.lock
+    #   langsmith
+ollama==0.6.5
+    # via
+    #   -c requirements.lock
+    #   langchain-ollama
+openai==3.76.1
+    # via
+    #   -c requirements.lock
+    #   langchain-openai
+opentelemetry-api==1.46.2
+    # via
+    #   -c requirements.lock
+    #   fastapi
+packaging==26.4
+    # via
+    #   -c requirements.lock
+    #   langchain-core
+    #   langsmith
+    #   pytest
+pgvector==0.5.1
+    # via
+    #   -c requirements.lock
+    #   rag-assistant (pyproject.toml)
+pillow==13.0.0
+    # via fpdf2
+pluggy==1.7.0
+    # via pytest
+psycopg==3.3.11
+    # via
+    #   -c requirements.lock
+    #   rag-assistant (pyproject.toml)
+psycopg-binary==3.3.11 ; implementation_name != 'pypy'
+    # via
+    #   -c requirements.lock
+    #   psycopg
+pydantic==2.14.4
+    # via
+    #   -c requirements.lock
+    #   fastapi
+    #   langchain-core
+    #   langsmith
+    #   ollama
+    #   openai
+    #   pydantic-settings
+pydantic-core==2.50.5
+    # via
+    #   -c requirements.lock
+    #   pydantic
+pydantic-settings==2.16.4
+    # via
+    #   -c requirements.lock
+    #   rag-assistant (pyproject.toml)
+pygments==2.21.1
+    # via pytest
+pypdf==7.4.2
+    # via
+    #   -c requirements.lock
+    #   rag-assistant (pyproject.toml)
+pytest==9.2.0
+    # via rag-assistant (pyproject.toml)
+python-dotenv==1.2.4
+    # via
+    #   -c requirements.lock
+    #   pydantic-settings
+python-multipart==0.0.37
+    # via
+    #   -c requirements.lock
+    #   rag-assistant (pyproject.toml)
+pyyaml==6.0.5
+    # via
+    #   -c requirements.lock
+    #   langchain-core
+regex==2026.12.23
+    # via
+    #   -c requirements.lock
+    #   tiktoken
+requests==2.34.2
+    # via
+    #   -c requirements.lock
+    #   langsmith
+    #   requests-toolbelt
+    #   tiktoken
+requests-toolbelt==1.0.0
+    # via
+    #   -c requirements.lock
+    #   langsmith
+ruff==0.17.8
+    # via rag-assistant (pyproject.toml)
+sniffio==1.3.1
+    # via
+    #   -c requirements.lock
+    #   langsmith
+    #   openai
+starlette==1.11.2
+    # via
+    #   -c requirements.lock
+    #   fastapi
+tenacity==9.2.1
+    # via
+    #   -c requirements.lock
+    #   langchain-core
+tiktoken==0.14.0
+    # via
+    #   -c requirements.lock
+    #   langchain-openai
+truststore==0.10.5 ; sys_platform != 'emscripten'
+    # via
+    #   -c requirements.lock
+    #   httpcore2
+    #   httpx2
+typing-extensions==4.16.0
+    # via
+    #   -c requirements.lock
+    #   anyio
+    #   fastapi
+    #   httpx2
+    #   langchain-core
+    #   langchain-protocol
+    #   langsmith
+    #   openai
+    #   opentelemetry-api
+    #   psycopg
+    #   pydantic
+    #   pydantic-core
+    #   pydantic-settings
+    #   starlette
+    #   typing-inspection
+typing-inspection==0.4.5
+    # via
+    #   -c requirements.lock
+    #   fastapi
+    #   pydantic
+    #   pydantic-settings
+tzdata==2026.6 ; sys_platform == 'win32'
+    # via
+    #   -c requirements.lock
+    #   psycopg
+urllib3==2.8.1
+    # via
+    #   -c requirements.lock
+    #   requests
+uuid-utils==1.3.0
+    # via
+    #   -c requirements.lock
+    #   langchain-core
+    #   langsmith
+uvicorn==0.58.0
+    # via
+    #   -c requirements.lock
+    #   rag-assistant (pyproject.toml)
+websockets==17.4
+    # via
+    #   -c requirements.lock
+    #   langsmith
+xxhash==4.1.0
+    # via
+    #   -c requirements.lock
+    #   langsmith
+zstandard==0.26.0
+    # via
+    #   -c requirements.lock
+    #   langsmith
